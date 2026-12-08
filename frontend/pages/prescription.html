@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-title" content="Swasthya" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <script src="../../frontend/js/safety.js"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Prescriptions | Swasthya</title>
+    <link rel="stylesheet" href="../css/store.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/prescription.css" />
+    <script src="../js/theme.js"></script>
+    <link rel="icon" href="../../icons/icon-192.png" />
+  </head>
+  <body>
+    <header class="store-header">
+      <a class="brand" href="../../index.html">＋ Swasthya</a
+      ><a href="cart.html">Back to cart</a>
+    </header>
+    <main class="store-container narrow-container">
+      <h1>Prescription management</h1>
+      <p>
+        Upload fictional documents only. Clinical verification and delivery are
+        not provided.
+      </p>
+      <form id="prescriptionForm" class="checkout-form">
+        <label for="prescriptionFile"
+          >Upload JPG, PNG or PDF (maximum 1 MB)</label
+        ><input
+          id="prescriptionFile"
+          type="file"
+          accept="image/jpeg,image/png,application/pdf"
+          required
+        /><button class="add-btn">Upload prescription</button>
+      </form>
+      <p id="prescriptionStatus" role="status"></p>
+      <div id="rxStats" class="rx-stats"></div>
+      <h2>Prescription history</h2>
+      <div id="rxHistory"></div>
+      <a href="checkout.html">Continue to checkout</a>
+    </main>
+    <script src="../js/auth.js"></script>
+    <script src="../js/catalogue.js"></script>
+    <script src="../js/medicines.js"></script>
+    <script src="../js/prescription.js"></script>
+  </body>
+</html>

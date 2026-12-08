@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-title" content="Swasthya" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <script src="../../frontend/js/safety.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Appointment | Swasthya</title>
+    <link rel="stylesheet" href="../css/doctor.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <script src="../js/theme.js"></script>
+    <link rel="icon" href="../../icons/icon-192.png" />
+    <script src="../js/doctor-media.js"></script>
+  </head>
+  <body>
+    <header class="doctor-header">
+      <a href="../../index.html" class="brand">✚ Swasthya</a>
+      <nav>
+        <a href="../../index.html">Home</a>
+        <a href="doctor.html">Doctor</a>
+        <a href="medicines.html">Medicines</a>
+      </nav>
+    </header>
+    <main class="booking-container">
+      <section class="booking-heading">
+        <span class="eyebrow">SWASTHYA HEALTHCARE</span>
+        <h1>Book Your Appointment</h1>
+        <p>Choose a profile and preferred schedule.</p>
+      <details class="information-note"><summary>About appointment requests</summary><p>Profiles are fictional. Saving a request does not arrange a clinical consultation.</p></details>
+      </section>
+      <div id="selectedDoctor" class="selected-doctor"></div>
+      <form id="appointmentForm">
+        <h2>Patient Information</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="patientName">Full Name</label>
+            <input
+              type="text"
+              id="patientName"
+              required
+              maxlength="80"
+              placeholder="Enter patient name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="patientAge">Age</label>
+            <input
+              type="number"
+              id="patientAge"
+              required
+              min="1"
+              max="120"
+              placeholder="Enter age"
+            />
+          </div>
+          <div class="form-group">
+            <label for="patientPhone">Phone</label>
+            <input
+              type="tel"
+              id="patientPhone"
+              required
+              maxlength="15"
+              placeholder="Enter phone number"
+            />
+          </div>
+          <div class="form-group">
+            <label for="patientEmail">Email</label>
+            <input
+              type="email"
+              id="patientEmail"
+              required
+              placeholder="Enter email address"
+            />
+          </div>
+          <div class="form-group">
+            <label for="consultationType">Consultation type</label>
+            <select id="consultationType" required>
+              <option value="">Select consultation type</option>
+              <option value="Online">Online consultation</option>
+              <option value="Offline">Clinic visit</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="appointmentDate">Date</label>
+            <input type="date" id="appointmentDate" required />
+          </div>
+          <div class="form-group">
+            <label for="appointmentTime">Time</label>
+            <select id="appointmentTime" required>
+              <option value="">Select time</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="patientConcern">Concern</label>
+            <textarea
+              id="patientConcern"
+              required
+              maxlength="500"
+              placeholder="Describe your concern"
+            ></textarea>
+          </div>
+        </div>
+        <p id="clinicInformation" class="booking-notice" hidden></p>
+        <button type="submit" class="booking-submit">
+          Confirm appointment
+        </button>
+      </form>
+      <div id="bookingResult"></div>
+    </main>
+    <script src="../js/auth.js"></script>
+    <script src="../js/appointment.js"></script>
+  </body>
+</html>

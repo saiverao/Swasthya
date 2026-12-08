@@ -1,0 +1,52 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary, log, and cache files
+*.log
+*.tmp
+*.temp
+*.bak
+.cache/
+.npm/
+.parcel-cache/
+.vite/
+dist/
+node_modules/
+
+# Environment, secrets, passwords, API keys, and credentials
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.token
+*secret*
+*credentials*
+*password*
+*.auth.json
+
+# Patient information and sensitive medical records
+patient-data/
+patients/
+medical-records/
+prescriptions/
+uploads/
+records/
+*.pdf
+*.csv
+*.xlsx
+*.sqlite
+*.sqlite3
+*.db

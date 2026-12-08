@@ -1,0 +1,426 @@
+/* =================================
+   SWASTHYA - DOCTOR DESIGN
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f8fa;
+  color: #18273b;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Header */
+
+.doctor-header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e6ec;
+  gap: 20px;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: bold;
+  color: #2457a7;
+}
+
+.doctor-header nav {
+  display: flex;
+  gap: 25px;
+}
+
+.doctor-header nav a:hover {
+  color: #2457a7;
+}
+
+/* Doctor Directory */
+
+.doctor-container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 45px 25px;
+}
+
+.doctor-hero {
+  background: linear-gradient(135deg, #e5ecf6, #ffffff);
+  padding: 50px;
+  border-radius: 20px;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  color: #2457a7;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.doctor-hero h1 {
+  font-size: clamp(30px, 5vw, 45px);
+  margin: 12px 0;
+}
+
+.doctor-hero p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.doctor-hero input {
+  width: 100%;
+  max-width: 600px;
+  padding: 15px;
+  border: 1px solid #dce1e8;
+  border-radius: 10px;
+  outline-color: #2457a7;
+}
+
+.doctor-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.doctor-filters select {
+  padding: 12px;
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  background: white;
+}
+
+.doctor-count {
+  margin: 20px 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Doctor Cards */
+
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.doctor-card {
+  background: white;
+  border: 1px solid #e2e6ec;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.2s;
+}
+
+.doctor-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px #0000000a;
+}
+
+.doctor-avatar {
+  height: 140px;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+  background: #e6edf6;
+}
+
+.doctor-information {
+  padding: 22px;
+}
+
+.doctor-information h2 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.doctor-specialization {
+  color: #2457a7;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.doctor-information p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.doctor-information h3 {
+  color: #2457a7;
+  margin-top: 15px;
+}
+
+.doctor-information h3 span {
+  font-size: 12px;
+  font-weight: normal;
+  color: #64748b;
+}
+
+.clinic-name {
+  margin: 12px 0 !important;
+}
+
+.doctor-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.doctor-actions button {
+  flex: 1;
+  padding: 11px 5px;
+  border-radius: 8px;
+  border: none;
+  background: #2457a7;
+  color: white;
+}
+
+.doctor-actions button:disabled {
+  background: #cbcfd5;
+  cursor: not-allowed;
+}
+
+/* Appointment Booking */
+
+.booking-container {
+  max-width: 850px;
+  margin: auto;
+  padding: 45px 25px;
+}
+
+.booking-heading {
+  margin-bottom: 30px;
+}
+
+.booking-heading h1 {
+  font-size: 35px;
+  margin: 12px 0;
+}
+
+.booking-heading p {
+  color: #64748b;
+}
+
+.selected-doctor {
+  margin-bottom: 25px;
+}
+
+.selected-doctor-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e2e6ec;
+  border-radius: 12px;
+}
+
+.selected-doctor-card .doctor-avatar {
+  min-width: 100px;
+  height: 100px;
+  border-radius: 12px;
+}
+
+.selected-doctor-card p {
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.booking-container form {
+  background: white;
+  padding: 30px;
+  border: 1px solid #e2e6ec;
+  border-radius: 15px;
+}
+
+.booking-container form h2 {
+  font-size: 21px;
+  margin: 20px 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  outline-color: #2457a7;
+  background: white;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.clinic-information {
+  padding: 15px;
+  background: #e6edf6;
+  color: #2457a7;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.booking-notice {
+  background: #fff7e6;
+  color: #8a5a00;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 20px 0;
+  font-size: 13px;
+}
+
+.booking-submit {
+  width: 100%;
+  padding: 15px;
+  background: #2457a7;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.booking-submit:hover {
+  background: #193f7c;
+}
+
+/* Confirmation */
+
+.booking-success {
+  background: white;
+  border: 1px solid #ccd8e9;
+  border-radius: 15px;
+  padding: 30px;
+  margin-top: 25px;
+}
+
+.booking-success h2 {
+  color: #2457a7;
+  margin-bottom: 15px;
+}
+
+.booking-success p {
+  margin: 9px 0;
+}
+
+.booking-success a {
+  display: inline-block;
+  padding: 12px 18px;
+  background: #2457a7;
+  color: white;
+  border-radius: 8px;
+  margin: 15px 10px 0 0;
+}
+
+/* Footer */
+
+.doctor-footer {
+  background: #12243d;
+  color: white;
+  padding: 35px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.doctor-footer p {
+  color: #c5cfde;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .doctor-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .doctor-header {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 550px) {
+  .doctor-header {
+    padding: 15px 5%;
+  }
+
+  .doctor-header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .doctor-container,
+  .booking-container {
+    padding: 25px 15px;
+  }
+
+  .doctor-hero {
+    padding: 25px;
+  }
+
+  .doctor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-filters {
+    flex-direction: column;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .booking-container form {
+    padding: 20px;
+  }
+
+  .selected-doctor-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

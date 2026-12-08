@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-title" content="Swasthya" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <script src="../../frontend/js/safety.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swasthya | Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../../frontend/css/theme.css" />
+    <script src="../../frontend/js/theme.js"></script>
+    <link rel="icon" href="../../icons/icon-192.png" />
+    <script src="../js/doctor-media.js"></script>
+  </head>
+  <body>
+    <div id="cancelModal" class="custom-modal">
+      <div class="modal-box">
+        <div class="modal-icon">!</div>
+        <h2>Cancel Appointment</h2>
+        <p>Are you sure you want to cancel this appointment?</p>
+
+        <div class="modal-actions">
+          <button type="button" data-action="closeCancelModal">
+            Keep Appointment
+          </button>
+          <button
+            class="confirm-cancel"
+            type="button"
+            data-action="confirmCancelAppointment"
+          >
+            Yes, Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <aside class="sidebar">
+        <h2>✚ Swasthya</h2>
+        <p>Signed in as</p>
+
+        <select id="roleSelect">
+          <option value="patient">Patient</option>
+          <option value="doctor">Doctor</option>
+          <option value="pharmacy">Pharmacy</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <nav>
+          <button data-action="showDashboard">Overview</button>
+          <button data-action="showAppointments">Appointments</button>
+          <button data-action="showOrders">Medicine Orders</button>
+          <button data-action="showProfile">My Profile</button>
+          <a href="doctor.html">Find Doctors</a>
+          <a href="medicines.html">Buy Medicines</a>
+          <a href="../../index.html">Back to Home</a>
+          <button data-action="logoutDashboard">Logout</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header>
+          <h2 id="dashboardTitle">Patient Dashboard</h2>
+          <span id="roleBadge">Patient</span>
+        </header>
+
+        <section class="welcome">
+          <h1>Welcome to Swasthya</h1>
+          <p>Manage your healthcare in one place.</p>
+        </section>
+
+        <section id="stats" class="stats"></section>
+        <section id="content" class="content"></section>
+      </main>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+  </body>
+</html>

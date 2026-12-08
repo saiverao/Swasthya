@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-title" content="Swasthya" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <script src="../../frontend/js/safety.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medicine Details | Swasthya</title>
+    <link rel="stylesheet" href="../css/store.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <script src="../js/theme.js"></script>
+    <link rel="icon" href="../../icons/icon-192.png" />
+  </head>
+  <body>
+    <header class="store-header">
+      <a href="../../index.html" class="brand">＋ Swasthya</a>
+      <a href="medicines.html">Back to store</a>
+      <a href="cart.html" class="cart-link"
+        >Cart <span id="cartCount">0</span></a
+      >
+    </header>
+    <main class="store-container">
+      <div id="medicineDetails" aria-live="polite"></div>
+    </main>
+    <script src="../js/catalogue.js"></script>
+    <script src="../js/medicines.js"></script>
+    <script src="../js/medicine_detail.js"></script>
+  </body>
+</html>

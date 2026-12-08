@@ -1,0 +1,34 @@
+#trackForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 24px 0;
+}
+#trackForm input {
+  padding: 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  max-width: 100%;
+}
+#trackingResult {
+  padding: 20px;
+  border: 1px solid #94a3b8;
+  border-radius: 12px;
+}
+.tracking-steps {
+  list-style: none;
+  padding: 0;
+}
+.tracking-steps li {
+  padding: 12px;
+  border-left: 4px solid #94a3b8;
+  margin: 8px 0;
+}
+.tracking-steps .reached {
+  border-color: #2457a7;
+  font-weight: bold;
+}
+.tracking-steps [aria-current] {
+  text-decoration: underline;
+}

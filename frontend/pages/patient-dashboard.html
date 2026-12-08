@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-title" content="Swasthya" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <script src="../../frontend/js/safety.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patient Dashboard | Swasthya</title>
+    <link rel="stylesheet" href="../css/patient-dashboard.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <script src="../js/theme.js"></script>
+    <link rel="icon" href="../../icons/icon-192.png" />
+    <script src="../js/doctor-media.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../../index.html">✚ Swasthya</a>
+      <nav>
+        <a href="../../index.html">Home</a>
+        <a href="doctor.html">Find Doctors</a>
+        <a href="medicines.html">Medicines</a>
+        <button class="logout-btn" id="patientAccountButton" type="button">
+          Login
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <p class="eyebrow">PATIENT PORTAL</p>
+        <h1 id="patientWelcome">My Dashboard</h1>
+        <p>Manage your appointments and medicine orders in one place.</p>
+      </div>
+      <section class="stats" aria-label="Dashboard statistics">
+        <article>
+          <span>Total Appointments</span>
+          <strong id="totalAppointments">0</strong>
+        </article>
+        <article>
+          <span>Upcoming</span>
+          <strong id="upcomingAppointments">0</strong>
+        </article>
+        <article>
+          <span>Cancelled</span>
+          <strong id="cancelledAppointments">0</strong>
+        </article>
+        <article>
+          <span>Medicine Orders</span>
+          <strong id="totalOrders">0</strong>
+        </article>
+      </section>
+      <section class="panel">
+        <div class="section-heading">
+          <h2>My Appointments</h2>
+          <a class="primary" href="doctor.html">+ Book Appointment</a>
+        </div>
+        <div class="filters">
+          <label for="appointmentFilter">Show</label>
+          <select id="appointmentFilter">
+            <option value="all">All appointments</option>
+            <option value="upcoming">Upcoming</option>
+            <option value="history">History</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div id="appointmentsList" aria-live="polite"></div>
+      </section>
+      <section class="panel">
+        <div class="section-heading">
+          <h2>My Medicine Orders</h2>
+          <a class="primary" href="medicines.html">Shop Medicines</a>
+        </div>
+        <div id="ordersList" aria-live="polite"></div>
+      </section>
+      <p class="notice">
+        Your appointment and order history is available on this device.
+      </p>
+    </main>
+    <script src="../js/auth.js"></script>
+    <script src="../js/patient-dashboard.js"></script>
+  </body>
+</html>

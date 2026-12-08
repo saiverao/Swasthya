@@ -1,0 +1,502 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary-light: #19273b;
+  --text: #f1f5f9;
+  --muted: #b6c2cc;
+  --background: #000;
+  --white: #111;
+  --border: #292929;
+}
+
+:root[data-theme="dark"],
+:root[data-theme="dark"] body {
+  background: #000;
+  color: #f1f5f9;
+}
+
+:root[data-theme="dark"] header,
+:root[data-theme="dark"] .navbar,
+:root[data-theme="dark"] .store-header,
+:root[data-theme="dark"] .doctor-header {
+  background: #111;
+  border-color: #292929;
+}
+
+:root[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, #0d1117, #000);
+}
+
+:root[data-theme="dark"] .hero-image {
+  background: linear-gradient(145deg, #131a25, #0a0d11);
+}
+
+:root[data-theme="dark"] .doctor-section {
+  background: #101419;
+}
+
+:root[data-theme="dark"] .doctor-hero {
+  background: linear-gradient(135deg, #131a25, #101010);
+}
+
+:root[data-theme="dark"] .health-card,
+:root[data-theme="dark"] .dashboard-section,
+:root[data-theme="dark"] .category-card,
+:root[data-theme="dark"] .dashboard-stat,
+:root[data-theme="dark"] .activity-log,
+:root[data-theme="dark"] .medicine-card,
+:root[data-theme="dark"] .appointment-card,
+:root[data-theme="dark"] .doctor-card,
+:root[data-theme="dark"] .selected-doctor-card,
+:root[data-theme="dark"] .booking-container form,
+:root[data-theme="dark"] .booking-success,
+:root[data-theme="dark"] .stats article,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .cart-item,
+:root[data-theme="dark"] .cart-summary,
+:root[data-theme="dark"] .checkout-form,
+:root[data-theme="dark"] .confirmation-card,
+:root[data-theme="dark"] .detail-card,
+:root[data-theme="dark"] .empty-state {
+  background: #111;
+  border-color: #292929;
+  color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .medicine-section,
+:root[data-theme="dark"] .medicine-info .detail-button {
+  background: #080808;
+}
+
+:root[data-theme="dark"] .brand,
+:root[data-theme="dark"] .logo,
+:root[data-theme="dark"] .product-category,
+:root[data-theme="dark"] .availability-note,
+:root[data-theme="dark"] .doctor-specialization,
+:root[data-theme="dark"] .doctor-information h3,
+:root[data-theme="dark"] .section-heading > a,
+:root[data-theme="dark"] .activity-heading a,
+:root[data-theme="dark"] .details-btn,
+:root[data-theme="dark"] .medicine-info .detail-button,
+:root[data-theme="dark"] .confirmation-card h2 {
+  color: #4d84d0;
+}
+
+:root[data-theme="dark"] .doctor-information h3 span {
+  color: #b6c2cc;
+}
+
+:root[data-theme="dark"] .medicine-image,
+:root[data-theme="dark"] .product-icon,
+:root[data-theme="dark"] .cart-item-icon,
+:root[data-theme="dark"] .detail-icon,
+:root[data-theme="dark"] .doctor-avatar {
+  background: #19273b;
+}
+
+:root[data-theme="dark"] .doctor-information p,
+:root[data-theme="dark"] .doctor-hero p,
+:root[data-theme="dark"] .booking-heading p,
+:root[data-theme="dark"] .selected-doctor-card p,
+:root[data-theme="dark"] .medicine-info p,
+:root[data-theme="dark"] .store-heading > p,
+:root[data-theme="dark"] .store-container > p,
+:root[data-theme="dark"] .result-count,
+:root[data-theme="dark"] .prescription-label,
+:root[data-theme="dark"] .cart-item-info p,
+:root[data-theme="dark"] .activity-heading p,
+:root[data-theme="dark"] .order-entry p,
+:root[data-theme="dark"] .stats span,
+:root[data-theme="dark"] .entry p,
+:root[data-theme="dark"] .notice,
+:root[data-theme="dark"] .appointment-section > p,
+:root[data-theme="dark"] .appointment-card p,
+:root[data-theme="dark"] .doctor-content p {
+  color: #b6c2cc;
+}
+
+:root[data-theme="dark"] .booking-notice {
+  background: #302713;
+  color: #f3d48b;
+}
+
+:root[data-theme="dark"] .prescription-notice {
+  color: #b6c2cc;
+}
+
+:root[data-theme="dark"] .clinic-information {
+  background: #19273b;
+  color: #79a4e0;
+}
+
+:root[data-theme="dark"] .details-btn:hover,
+:root[data-theme="dark"] .medicine-info .detail-button:hover {
+  background-color: #19273b;
+  color: #79a4e0;
+}
+
+:root[data-theme="dark"] .doctor-header nav a:hover,
+:root[data-theme="dark"] .navbar nav a:hover {
+  color: #79a4e0;
+}
+
+:root[data-theme="dark"] .doctor-actions button:disabled {
+  background: #333;
+  color: #bbb;
+}
+
+:root[data-theme="dark"] .empty,
+:root[data-theme="dark"] .status {
+  background: #12233b;
+  color: #79a4e0;
+}
+
+:root[data-theme="dark"] .status.cancelled {
+  background: #421f1c;
+  color: #ffaaa0;
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .quantity-control button,
+:root[data-theme="dark"] .remove-btn {
+  background-color: #171717;
+  border-color: #444;
+  color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .remove-btn,
+:root[data-theme="dark"] .cancel {
+  color: #ffaaa0;
+}
+
+:root[data-theme="dark"] .cancel {
+  background: #171717;
+}
+
+:root[data-theme="dark"] .nav-action #themeToggle:focus-visible {
+  outline: 3px solid #4d84d0;
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+.payment-options {
+  border: 1px solid #9ca3af;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+}
+.payment-options input[type="radio"] {
+  width: auto;
+  margin-right: 8px;
+}
+.payment-options label {
+  display: block;
+  margin: 8px 0;
+}
+.qr-panel {
+  padding: 16px;
+  text-align: center;
+}
+.qr-panel img {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+  margin: 12px auto;
+  border-radius: 12px;
+}
+.qr-panel input {
+  max-width: 300px;
+  display: block;
+  margin: 12px auto;
+}
+.project-notice {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.finish-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin: 16px 0;
+}
+.finish-links a {
+  color: inherit;
+}
+.info-page {
+  line-height: 1.7;
+}
+.info-page details {
+  padding: 14px;
+  border-bottom: 1px solid #aaa;
+}
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #2457a7;
+  color: white;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 2rem;
+  pointer-events: none;
+  animation: splash-out 0.35s 0.45s forwards;
+}
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}
+/* Shared accessibility and narrow-screen safeguards. */
+* {
+  box-sizing: border-box;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+input,
+select,
+textarea,
+fieldset {
+  min-width: 0;
+  max-width: 100%;
+}
+button,
+a,
+p,
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid #2457a7;
+  outline-offset: 3px;
+}
+.content {
+  overflow-x: auto;
+}
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] .auth-right,
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .content,
+:root[data-theme="dark"] .modal-box {
+  background: #111;
+  color: #f1f5f9;
+}
+:root[data-theme="dark"] .content h2,
+:root[data-theme="dark"] .stat-card h2,
+:root[data-theme="dark"] .auth-card h2 {
+  color: #79a4e0;
+}
+@media (max-width: 480px) {
+  .store-header,
+  .quantity-control,
+  header,
+  nav {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .store-container,
+  .main-content {
+    padding: 16px;
+    min-width: 0;
+  }
+  .cart-item {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .cart-item-info {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.qr-panel small {
+  display: block;
+}
+
+/* Shared visual polish and comfortable touch targets. */
+body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }
+button, .primary-btn, .secondary-btn, .details-btn, .add-btn { min-height: 44px; }
+.medicine-card, .doctor-card, .cart-item, .panel, .dashboard-stat, .stat-card {
+  border: 1px solid #dfe4eb; box-shadow: 0 8px 26px #16253b10; border-radius: 18px;
+}
+.medicine-card, .doctor-card { transition: transform .2s ease, box-shadow .2s ease; }
+@media (hover: hover) {
+  .medicine-card:hover, .doctor-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px #16253b1b; }
+}
+.navbar { position: relative; gap: 18px; box-shadow: 0 4px 20px #16253b08; }
+.mobile-menu-button { display: none; }
+.hero { background: radial-gradient(ellipse at 85% 20%, #c9d9f0 0, transparent 55%), linear-gradient(125deg,#f5f8fb,#e9eef5); }
+.hero h1 { letter-spacing: -.045em; line-height: 1.08; }
+.hero-image { border: 1px solid #c5d2e5; border-radius: 30px; background: linear-gradient(145deg,#0c2a54,#1a498b); }
+.health-card { box-shadow: 0 24px 50px #091b3530; border: 1px solid #ffffff80; }
+.search-box { box-shadow: 0 8px 26px #12233b10; border-radius: 16px; }
+.primary-btn, .secondary-btn, .add-btn, .details-btn { border-radius: 11px; }
+.store-header, .doctor-header { border-bottom: 1px solid #dfe4eb; }
+.store-container, .booking-container { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+
+/* Account screens: compact on phones, spacious on larger displays. */
+.auth-page { background: #f0f3f6; color: #18273c; }
+.auth-page * { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+.auth-page .auth-container { min-height: 100svh; }
+.auth-page .brand-panel { width: 43%; padding: clamp(28px,5vw,72px); background: radial-gradient(ellipse at 10% 10%,#224679,transparent 70%),linear-gradient(150deg,#12243e,#06152b); }
+.auth-page .logo { font-size: 27px; letter-spacing: -.7px; color: #c3d6f1; }
+.auth-page .brand-content h1 { font-size: clamp(36px,4.4vw,64px); letter-spacing: -2px; line-height: 1.08; font-weight: 650; }
+.auth-page .brand-content > p { max-width: 320px; line-height: 1.7; color: #bcc8d9; }
+.auth-page .brand-content ul { display: grid; gap: 8px; }
+.auth-page .brand-content li { font-size: 14px; color: #dde6f2; border-bottom: 1px solid #ffffff16; padding: 13px 0; }
+.auth-page .form-panel { width: 57%; padding: 40px 24px; background: radial-gradient(ellipse at 100% 0,#dfe5ee,transparent 65%); }
+.auth-page .auth-card { max-width: 480px; padding: clamp(24px,3.3vw,44px); border: 1px solid #dde2e9; border-radius: 24px; box-shadow: 0 24px 60px #15253b10; }
+.auth-eyebrow { display: block; color: #4b6180; font-size: 10px; letter-spacing: 1.7px; font-weight: 750; margin-bottom: 9px; }
+.auth-page .auth-card h2 { font-size: 32px; letter-spacing: -1.1px; line-height: 1.2; }
+.auth-page .subtitle { font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
+.auth-page .back-link { margin-bottom: 26px; font-size: 13px; }
+.auth-page .auth-notice { padding: 12px 14px; background: #f1f3f7; border: 1px solid #e1e6ec; border-radius: 10px; font-size: 12px; color: #545f6e; }
+.auth-page form label { margin-top: 17px; color: inherit; font-size: 13px; }
+.auth-page form input:not([type="checkbox"]), .auth-page form select { min-height: 50px; border-radius: 11px; background: #fbfcfd; border-color: #cfd5de; padding: 12px 14px; font-size: 16px; }
+.auth-page .password-box input { padding-right: 76px!important; }
+.auth-page .toggle-password { min-height: 44px; min-width: 56px; right: 6px; font-size: 12px; }
+.auth-page .remember { margin: 16px 0; min-height: 30px; }
+.auth-page .remember input { width: 18px; height: 18px; }
+.auth-page .auth-btn { background: #2457a7; border-radius: 11px; min-height: 50px; box-shadow: 0 5px 14px #2457a722; }
+.auth-page .guest-btn { border-color: #d4dae2; background: #f7f8fa; color: #30435d; min-height: 48px; border-radius: 11px; }
+.auth-page .switch-page { line-height: 1.7; margin-top: 20px; }
+.account-availability { padding: 12px 14px; background: #fff6df; color: #775419; border: 1px solid #ecd9aa; border-radius: 10px; font-size: 13px; line-height: 1.6; margin: 14px 0; }
+:root[data-theme="dark"] .auth-page { background: #0b1017; color: #e8edf5; }
+:root[data-theme="dark"] .auth-page .form-panel { background: #0b1017; }
+:root[data-theme="dark"] .auth-page .auth-card { background: #111822; border-color: #293341; }
+:root[data-theme="dark"] .auth-page .auth-notice,
+:root[data-theme="dark"] .auth-page .guest-btn { background: #18202c; border-color: #2f3a49; color: #c0cbdb; }
+:root[data-theme="dark"] .auth-page form input,
+:root[data-theme="dark"] .auth-page form select { background: #0c121b; border-color: #364150; color: #edf2f8; }
+:root[data-theme="dark"] .auth-page .auth-eyebrow,
+:root[data-theme="dark"] .auth-page .back-link,
+:root[data-theme="dark"] .auth-page .toggle-password,
+:root[data-theme="dark"] .auth-page .switch-page a { color: #8eaeda; }
+:root[data-theme="dark"] .auth-page .subtitle,
+:root[data-theme="dark"] .auth-page .switch-page { color: #b8c0cc; }
+:root[data-theme="dark"] .auth-page input::placeholder { color: #a4aebb; opacity: 1; }
+:root[data-theme="dark"] .account-availability { background: #342c18; border-color: #66552b; color: #f3d993; }
+:root[data-theme="dark"] .medicine-card,
+:root[data-theme="dark"] .doctor-card,
+:root[data-theme="dark"] .stat-card { border-color: #293341; }
+@media (max-width: 1100px) {
+  .navbar { flex-wrap: wrap; padding: 14px 5%; }
+  .navbar nav { order: 3; width: 100%; flex-wrap: wrap; justify-content: center; gap: 16px; }
+}
+@media (max-width: 768px) {
+  .auth-page .brand-panel { width: 100%; padding: 24px 24px 54px; border-radius: 0 0 28px 28px; }
+  .auth-page .brand-content { margin-top: 22px; }
+  .auth-page .brand-content h1 { font-size: 32px; letter-spacing: -1px; margin-bottom: 8px; }
+  .auth-page .brand-content h1 br { display: none; }
+  .auth-page .brand-content h1 br::after { content: " "; }
+  .auth-page .brand-content > p { font-size: 13px; }
+  .auth-page .brand-content ul, .auth-page .copyright { display: none; }
+  .auth-page .form-panel { width: 100%; padding: 0 16px 24px; margin-top: -28px; background: none; }
+  .auth-page .auth-card { padding: 24px; border-radius: 20px; max-width: 520px; }
+  .auth-page .auth-card h2 { font-size: 28px; }
+  .auth-page .back-link { margin-bottom: 18px; }
+  .navbar { gap: 12px; padding: 14px 18px; }
+  .mobile-menu-button { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; border: 1px solid #d4dae2; padding: 8px 12px; border-radius: 10px; background: transparent; color: inherit; }
+  .navigation-ready #mainNavigation { display: none; }
+  .navigation-ready #mainNavigation.is-open { display: flex; }
+  .navbar nav { justify-content: flex-start; padding: 12px 0; gap: 8px; }
+  .navbar nav a { padding: 10px 12px; border-radius: 8px; background: #eef1f6; }
+  .navbar .nav-action { width: 100%; justify-content: space-between; }
+  .navbar .nav-action button { flex: 1; font-size: 13px; }
+  :root[data-theme="dark"] .navbar nav a { background: #1a2330; }
+  .hero { padding-top: 36px; gap: 28px; }
+  .hero-image { min-height: 240px; }
+  .hero h1 { font-size: clamp(34px,9vw,48px); }
+}
+@media (max-width: 360px) {
+  .auth-page .brand-panel { padding: 20px 18px 48px; }
+  .auth-page .form-panel { padding-left: 10px; padding-right: 10px; }
+  .auth-page .auth-card { padding: 20px 18px; }
+}
+/* Local catalogue photography and consistent product layout. */
+.product-photo, .detail-product-photo, .cart-product-photo {
+  display: block; width: 100%; object-fit: contain; background: #fff;
+  border-radius: 12px; padding: 16px;
+}
+.product-photo { height: 210px; }
+.illustrated-product { margin: 0; min-width: 0; }
+.illustrated-product figcaption { padding: 5px 8px 9px; text-align: center; color: #52647d; font-size: 11px; line-height: 1.4; }
+.illustrated-product-cart { width: 96px; flex-shrink: 0; }
+:root[data-theme="dark"] .illustrated-product figcaption { color: #c1d1e7; }
+@media(max-width:600px) { .illustrated-product-cart { width: 80px; } }
+.detail-product-photo { min-height: 280px; max-height: 480px; }
+.cart-product-photo { width: 96px; height: 96px; flex-shrink: 0; }
+.image-unavailable { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #edf2f8; color: #52647d; text-align: center; font-size: 14px; }
+.image-unavailable small { max-width: 180px; font-size: 11px; line-height: 1.5; }
+.medicine-card { display: flex; flex-direction: column; min-width: 0; }
+.medicine-card .product-info { display: flex; flex: 1; flex-direction: column; padding: 20px; }
+.medicine-card h3 { line-height: 1.45; font-size: 16px; }
+.product-meta, .price-note { color: #52647d; font-size: 12px; line-height: 1.5; margin: 6px 0; }
+.product-actions { display: grid; gap: 8px; margin-top: auto; padding-top: 12px; }
+.product-actions .details-btn { display: block; text-align: center; padding: 10px; border: 1px solid #2457a7; }
+.product-actions .add-btn { margin: 0; }
+.prescription-label { font-size: 12px; line-height: 1.5; margin: 10px 0; }
+.product-specifications { margin: 22px 0; font-size: 14px; }
+.product-specifications > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #dbe3ef; }
+.product-specifications dt { color: #52647d; }
+.product-specifications dd { margin: 0; overflow-wrap: anywhere; }
+.catalogue-notice { background: #edf2f8; color: #354b68; border-radius: 10px; padding: 14px 16px; font-size: 13px; line-height: 1.6; margin: 16px 0; }
+.source-link, .image-credit a { color: #2457a7; text-decoration: underline; }
+.image-credit { font-size: 11px; line-height: 1.6; color: #52647d; margin: 12px 0; }
+.product-visual { min-width: 0; }
+:root[data-theme="dark"] .image-unavailable, :root[data-theme="dark"] .catalogue-notice { background: #17263c; color: #c1d1e7; }
+:root[data-theme="dark"] .product-meta, :root[data-theme="dark"] .price-note, :root[data-theme="dark"] .image-credit, :root[data-theme="dark"] .product-specifications dt { color: #b8c8de; }
+:root[data-theme="dark"] .source-link, :root[data-theme="dark"] .image-credit a { color: #9dc3ff; }
+@media(max-width:600px) { .product-specifications > div { grid-template-columns: 1fr; gap: 4px; } .cart-product-photo { width: 80px; height: 80px; } }
+.catalogue-more { grid-column: 1 / -1; justify-self: center; padding: 12px 28px; margin: 18px; background: transparent; color: inherit; border: 1px solid #2457a7; border-radius: 10px; }
+.doctor-portrait { width: 100%; height: 260px; object-fit: cover; object-position: center 24%; border-radius: 16px; display: block; }
+.doctor-card { overflow: hidden; }
+.doctor-portrait-small { width: 64px; height: 64px; flex-shrink: 0; border-radius: 12px; }
+.selected-doctor-card > .doctor-portrait { width: 180px; height: 180px; }
+.provider-notice { font-size: 12px; line-height: 1.5; color: #52647d; }
+.staff-doctor-identity { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; }
+:root[data-theme="dark"] .provider-notice { color: #b8c8de; }
+@media(max-width:600px) { .selected-doctor-card > .doctor-portrait { width: 100px; height: 100px; } }
+
+/* Green branding and compact information disclosures. */
+:root .brand, :root .logo, :root .auth-page .logo,
+:root .doctor-footer h2, :root .sidebar h2 { color: #15803d; }
+:root .logo-icon { background: #15803d; color: #fff; }
+:root[data-theme="dark"] .brand, :root[data-theme="dark"] .logo,
+:root .auth-page .logo, :root[data-theme="dark"] .doctor-footer h2,
+:root[data-theme="dark"] .sidebar h2 { color: #4ade80; }
+.information-note { margin: 12px 0 20px; font-size: 13px; color: #52647d; line-height: 1.6; }
+.information-note summary { cursor: pointer; width: fit-content; text-underline-offset: 3px; }
+.information-note summary:hover { text-decoration: underline; }
+.information-note p { max-width: 760px; margin: 8px 0; font-size: 13px; }
+.information-note summary:focus-visible { outline: 2px solid #2456a7; outline-offset: 4px; }
+.price-basis { font-size: 11px; font-weight: 400; color: #52647d; white-space: nowrap; }
+:root[data-theme="dark"] .information-note, :root[data-theme="dark"] .price-basis { color: #c1d1e7; }

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-title" content="Swasthya" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <script src="../../frontend/js/safety.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Swasthya</title>
+    <link rel="stylesheet" href="../css/auth.css" />
+    <link rel="stylesheet" href="../../frontend/css/theme.css" />
+    <script src="../../frontend/js/theme.js"></script>
+    <link rel="icon" href="../../icons/icon-192.png" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-container">
+      <section class="brand-panel">
+        <a href="../../index.html" class="logo"> ✚ Swasthya </a>
+
+        <div class="brand-content">
+          <h1>Better Health.<br /> Better Life.</h1>
+          <p>Create your Swasthya account today.</p>
+          <ul>
+            <li>✓ Easy appointment booking</li>
+            <li>✓ Medicine ordering</li>
+            <li>✓ Personal dashboard</li>
+            <li>✓ Order tracking</li>
+          </ul>
+        </div>
+
+        <p class="copyright">© 2026 Swasthya Healthcare</p>
+      </section>
+
+      <section class="form-panel">
+        <div class="auth-card">
+          <a href="../../index.html" class="back-link"> ← Back to Home </a>
+
+          <span class="auth-eyebrow">A SIMPLE START TO BETTER CARE</span>
+          <h2>Create your account.</h2>
+          <p class="subtitle">Your appointments and essentials, in one place.</p><p class="auth-notice">Create an account on each device you use. Accounts and records do not sync between devices.</p>
+
+          <p id="accountAvailability" class="account-availability" role="status" hidden></p>
+          <form id="registerForm">
+            <label>Full Name</label>
+            <input
+              type="text"
+              id="registerName" autocomplete="name"
+              placeholder="Enter full name"
+              required
+            />
+
+            <label>Email Address</label>
+            <input
+              type="email"
+              id="registerEmail" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"
+              placeholder="Enter email address"
+              required
+            />
+
+            <label>Mobile Number</label>
+            <input
+              type="tel"
+              id="registerPhone" autocomplete="tel" inputmode="tel"
+              placeholder="Enter 10-digit mobile number"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              required
+            />
+
+            <label>Password</label>
+            <div class="password-box">
+              <input
+                type="password"
+                id="registerPassword" autocomplete="new-password"
+                placeholder="12 to 128 characters"
+                minlength="12"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-action="togglePassword" data-arg0="registerPassword" data-arg1="this"
+              >
+                Show
+              </button>
+            </div>
+
+            <label>Confirm Password</label>
+            <div class="password-box">
+              <input
+                type="password"
+                id="confirmPassword" autocomplete="new-password"
+                placeholder="Confirm password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-action="togglePassword" data-arg0="confirmPassword" data-arg1="this"
+              >
+                Show
+              </button>
+            </div>
+
+            <label class="remember">
+              <input type="checkbox" id="terms" required />
+              I agree to the <a href="terms.html">Terms of Use</a> and
+              <a href="privacy.html">Privacy Policy</a>.
+            </label>
+
+            <button type="submit" class="auth-btn">Create Account</button>
+            <p id="registerMessage" class="message" aria-live="polite"></p>
+          </form>
+
+          <p class="switch-page">
+            Already have an account?
+            <a href="login.html">Sign In</a>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script src="../js/auth.js"></script>
+  </body>
+</html>

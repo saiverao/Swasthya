@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-title" content="Swasthya" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <script src="../../frontend/js/safety.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find Doctor | Swasthya</title>
+    <link rel="stylesheet" href="../css/doctor.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <script src="../js/theme.js"></script>
+    <link rel="icon" href="../../icons/icon-192.png" />
+    <script src="../js/doctor-media.js"></script>
+  </head>
+  <body>
+    <header class="doctor-header">
+      <a href="../../index.html" class="brand">✚ Swasthya</a>
+      <nav>
+        <a href="../../index.html">Home</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="doctor.html">Doctor</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </header>
+    <main class="doctor-container">
+      <section class="doctor-hero">
+        <span class="eyebrow">DOCTOR DIRECTORY</span>
+        <h1>Find the right doctor for you.</h1>
+        <p>Explore specialties and find a profile.</p>
+        <details class="information-note"><summary>About these profiles</summary><p>Fictional profiles with generated portraits. No professional credentials or clinical consultations are provided.</p></details>
+        <input
+          type="search"
+          id="doctorSearch"
+          placeholder="Search doctor or specialization"
+        />
+      </section>
+      <section class="doctor-filters">
+        <select id="specializationFilter">
+          <option value="All">All Specialization</option>
+          <option value="Cardiologist">Cardiologist</option>
+          <option value="Dermatologist">Dermatologist</option>
+          <option value="Dentist">Dentist</option>
+          <option value="General Physician">General Physician</option>
+          <option value="Pediatrician">Pediatrician</option>
+        </select>
+        <select id="consultationFilter">
+          <option value="All">All consultation types</option>
+          <option value="Online">Online</option>
+          <option value="Offline">Offline</option>
+        </select>
+      </section>
+      <p id="doctorCount" class="doctor-count"></p>
+      <section id="doctorGrid" class="doctor-grid"></section>
+    </main>
+    <footer class="doctor-footer">
+      <h2>✚ Swasthya</h2>
+      <p>Your health ,our priority</p>
+      <p>©2026 Swasthya Healthcare</p>
+    </footer>
+    <script src="../js/appointment.js"></script>
+  </body>
+</html>

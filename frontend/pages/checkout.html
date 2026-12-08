@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-title" content="Swasthya" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <script src="../../frontend/js/safety.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout | Swasthya</title>
+    <link rel="stylesheet" href="../css/store.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <script src="../js/theme.js"></script>
+    <link rel="icon" href="../../icons/icon-192.png" />
+  </head>
+  <body>
+    <header class="store-header">
+      <a href="../../index.html" class="brand">＋ Swasthya</a>
+      <a href="cart.html">Back to cart</a>
+    </header>
+    <main class="store-container narrow-container">
+      <h1>Checkout</h1>
+      <p class="project-notice">
+        Orders do not include medicine delivery. Do not send money for an order.
+      </p>
+      <form id="checkoutForm" class="checkout-form">
+        <label for="customerName">Full name</label>
+        <input
+          type="text"
+          id="customerName"
+          name="customerName"
+          autocomplete="name"
+          required
+        />
+
+        <label for="customerPhone">Mobile number</label>
+        <input
+          type="tel"
+          id="customerPhone"
+          name="customerPhone"
+          autocomplete="tel"
+          required
+          pattern="[6-9][0-9]{9}"
+          maxlength="10"
+          inputmode="numeric"
+          title="Enter a valid 10-digit mobile number"
+          placeholder="10-digit mobile number"
+        />
+
+        <label for="customerAddress">Delivery address</label>
+        <textarea
+          id="customerAddress"
+          name="customerAddress"
+          autocomplete="street-address"
+          rows="4"
+          required
+          placeholder="House number, street, locality"
+        ></textarea>
+
+        <label for="customerPincode">Pin code</label>
+        <input
+          type="text"
+          id="customerPincode"
+          name="customerPincode"
+          autocomplete="postal-code"
+          required
+          pattern="[0-9]{6}"
+          maxlength="6"
+          inputmode="numeric"
+          title="Enter a valid 6-digit pin code"
+          placeholder="6-digit pin code"
+        />
+
+        <h2 id="checkoutTotal">Order total: ₹0</h2>
+        <button class="add-btn" type="submit">Continue</button>
+      </form>
+      <div id="orderResult" aria-live="polite"></div>
+    </main>
+    <script src="../js/catalogue.js"></script>
+    <script src="../js/medicines.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/checkout.js"></script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-title" content="Swasthya" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <script src="../../frontend/js/safety.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Browse medicines and healthcare essentials at Swasthya."
+    />
+    <title>Medicine Store | Swasthya</title>
+    <link rel="stylesheet" href="../css/store.css" />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <script src="../js/theme.js"></script>
+    <link rel="icon" href="../../icons/icon-192.png" />
+  </head>
+  <body>
+    <header class="store-header">
+      <a href="../../index.html" class="brand">＋ Swasthya</a>
+      <label class="visually-hidden" for="searchInput">Search medicines</label>
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search medicines..."
+        aria-label="Search medicines"
+      />
+      <a href="cart.html" class="cart-link"
+        >Cart <span id="cartCount">0</span></a
+      >
+    </header>
+    <main class="store-container">
+      <section class="store-heading">
+        <p class="eyebrow">SWASTHYA PHARMACY</p>
+        <h1>Medicine &amp; healthcare store</h1>
+        <p>Explore healthcare essentials in one place.</p><details class="information-note"><summary>Pricing &amp; product information</summary><p>Prices are published reference MRPs. Check product details for sources and prescription information. Stock and packaging may vary; medicine supply and clinical prescription verification are not connected.</p></details>
+      </section>
+      <section class="store-filters" aria-label="Filter products">
+        <label>
+          <span class="visually-hidden">Filter by category</span>
+          <select id="categoryFilter">
+            <option value="All">All categories</option>
+          </select>
+        </label>
+        <label>
+          <span class="visually-hidden">Sort products</span>
+          <select id="sortFilter">
+            <option value="default">Recommended</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </section>
+      <p id="resultCount" class="result-count" aria-live="polite"></p>
+      <div id="medicineGrid" class="medicine-grid"></div>
+    </main>
+    <footer class="store-footer">
+      <p>© 2026 Swasthya Healthcare</p>
+    </footer>
+    <script src="../js/catalogue.js"></script>
+    <script src="../js/medicines.js"></script>
+  </body>
+</html>

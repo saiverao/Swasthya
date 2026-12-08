@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#15803d" />
+    <meta name="apple-mobile-web-app-title" content="Swasthya" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <script src="frontend/js/safety.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Shop healthcare essentials and explore care options with Swasthya."
+    />
+    <title>Swasthya | Your Health, Our Priority</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="frontend/css/theme.css" />
+    <script src="frontend/js/theme.js"></script>
+    <meta name="theme-color" content="#2457a7" />
+    <link rel="icon" href="icons/icon-192.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a class="logo" href="#home" aria-label="Swasthya home">
+        <span class="logo-icon" aria-hidden="true">+</span>
+        <span>Swasthya</span>
+      </a>
+      <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-controls="mainNavigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+      <nav id="mainNavigation" aria-label="Main navigation">
+        <a id="dashboardLink" href="frontend/pages/patient-dashboard.html">Dashboard</a>
+        <a href="#categories">Categories</a>
+        <a href="#medicine">Shop</a>
+        <a href="frontend/pages/doctor.html">Doctor</a>
+        <a href="#appointments">Appointments</a>
+        <a href="frontend/pages/login.html" id="loginLink">Login</a>
+        <a href="frontend/pages/register.html" id="registerLink">Register</a>
+        <button id="logoutLink" data-action="logoutUser" hidden>Logout</button>
+      </nav>
+      <div class="nav-action">
+        <button type="button" id="themeToggle" aria-pressed="false">
+          Switch to dark mode
+        </button>
+        <button class="cart-btn" type="button" data-action="openCart">
+          Cart <span id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <span class="tagline">YOUR HEALTH, OUR PRIORITY</span>
+          <h1>Healthcare made <span>simple.</span></h1>
+          <p>
+            Browse medicines, explore doctor profiles, and manage your records—all
+            in one place.
+          </p>
+          <form
+            class="search-box"
+            data-search-form
+          >
+            <input
+              type="search"
+              id="medicine-search"
+              placeholder="Search medicines or healthcare products"
+              aria-label="Search medicines or healthcare products"
+            />
+            <button type="submit">Search</button>
+          </form>
+          <div class="hero-buttons">
+            <a href="#medicine" class="primary-btn">Order medicine</a>
+            <a href="frontend/pages/doctor.html" class="secondary-btn"
+              >Find a doctor</a
+            >
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="health-card">
+            <span>Healthcare at your fingertips</span>
+            <h2>Care that comes to you</h2>
+            <p>Medicine. Doctors. Wellness.</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="dashboard-section"
+        id="dashboard"
+        aria-labelledby="dashboard-title"
+      >
+        <div class="section-heading">
+          <div>
+            <span class="tagline">Your account overview</span>
+            <h2 id="dashboard-title">My dashboard</h2>
+          </div>
+          <a href="frontend/pages/cart.html">View your cart</a>
+        </div>
+        <div class="dashboard-stats" aria-label="Account summary">
+          <article class="dashboard-stat">
+            <span>Orders</span>
+            <strong id="dashboard-order-count">0</strong>
+          </article>
+          <article class="dashboard-stat">
+            <span>Items in cart</span>
+            <strong id="dashboard-cart-count">0</strong>
+          </article>
+          <article class="dashboard-stat">
+            <span>Products available</span>
+            <strong id="dashboard-product-count">0</strong>
+          </article>
+        </div>
+        <div class="activity-log">
+          <div class="activity-heading">
+            <div>
+              <h3>Recent order activity</h3>
+              <p>Your order history is saved on this device.</p>
+            </div>
+            <a href="frontend/pages/cart.html">Continue shopping</a>
+          </div>
+          <div
+            id="order-activity"
+            class="order-activity"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+
+      <section
+        class="categories"
+        id="categories"
+        aria-labelledby="categories-title"
+      >
+        <h2 id="categories-title">Explore healthcare</h2>
+        <div class="category-grid">
+          <button
+            class="category-card"
+            type="button"
+            data-action="showCategory" data-arg0="Medicines"
+          >
+            <span aria-hidden="true">💊</span>
+            <h3>Medicine</h3>
+          </button>
+          <button
+            class="category-card"
+            type="button"
+            data-action="showCategory" data-arg0="Doctor"
+          >
+            <span aria-hidden="true">🩺</span>
+            <h3>Doctor</h3>
+          </button>
+          <button
+            class="category-card"
+            type="button"
+            data-action="showCategory" data-arg0="Vitamins"
+          >
+            <span aria-hidden="true">❤️</span>
+            <h3>Vitamins</h3>
+          </button>
+          <button
+            class="category-card"
+            type="button"
+            data-action="showCategory" data-arg0="Healthcare Devices"
+          >
+            <span aria-hidden="true">🧪</span>
+            <h3>Healthcare Devices</h3>
+          </button>
+        </div>
+        <h3 class="subsection-title">Shop by product category</h3>
+        <div
+          class="category-grid product-category-grid"
+          id="product-categories"
+          aria-label="Product categories"
+        ></div>
+      </section>
+
+      <section class="medicine-section" id="medicine">
+        <div class="section-heading">
+          <div>
+            <span class="tagline">Healthcare essentials</span>
+            <h2>Shop medicines &amp; essentials</h2>
+          </div>
+          <a href="frontend/pages/medicines.html">View all medicines</a>
+        </div>
+        <div class="dashboard-filters" aria-label="Filter and sort products">
+          <label>
+            <span>Search</span>
+            <input
+              type="search"
+              id="dashboard-search"
+              placeholder="Search products"
+            />
+          </label>
+          <label>
+            <span>Category</span>
+            <select id="dashboard-category">
+              <option value="All">All categories</option>
+            </select>
+          </label>
+          <label>
+            <span>Sort by</span>
+            <select id="dashboard-sort">
+              <option value="default">Recommended</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+        <p
+          class="dashboard-result-count"
+          id="dashboard-result-count"
+          aria-live="polite"
+        ></p>
+        <div class="medicine-grid" id="medicine-list" aria-live="polite"></div>
+      </section>
+
+      <section class="doctor-section" id="doctor">
+        <div class="doctor-content">
+          <span class="tagline">Doctor directory</span>
+          <h2>Find the right doctor for you.</h2>
+          <p>
+            Explore specialties and appointment options. Doctor profiles are
+            fictional; clinical consultations are unavailable.
+          </p>
+          <a href="frontend/pages/doctor.html" class="primary-btn"
+            >Find a Doctor</a
+          >
+        </div>
+      </section>
+
+      <section class="appointment-section" id="appointments">
+        <h2>Book an appointment</h2>
+        <p>Choose your preferred consultation</p>
+        <div class="appointment-option">
+          <article class="appointment-card">
+            <h3>Online consultation</h3>
+            <p>Consult a doctor from home.</p>
+            <button type="button" data-action="bookAppointment" data-arg0="online">
+              Book online
+            </button>
+          </article>
+          <article class="appointment-card">
+            <h3>Clinic visit</h3>
+            <p>Visit a doctor at their clinic.</p>
+            <button type="button" data-action="bookAppointment" data-arg0="offline">
+              Book clinic visit
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="logo" href="#home">
+        <span class="logo-icon" aria-hidden="true">+</span>
+        Swasthya
+      </a>
+      <p>Your health, our priority</p>
+      <p class="footer-note">
+        © 2026 Swasthya Healthcare. All rights reserved.
+      </p>
+      <div class="finish-links">
+        <a href="frontend/pages/about.html">About Us</a>
+        <a href="frontend/pages/contact.html">Contact Us</a>
+        <a href="frontend/pages/faq.html">FAQ</a>
+        <a href="frontend/pages/privacy.html">Privacy Policy</a>
+        <a href="frontend/pages/terms.html">Terms of Use</a>
+      </div>
+      <p class="project-notice">
+        Clinical consultations and medicine delivery are not provided.
+      </p>
+    </footer>
+    <script src="frontend/js/catalogue.js"></script>
+    <script src="frontend/js/medicines.js"></script>
+    <script src="app.js"></script>
+    <script src="frontend/js/auth.js"></script>
+
+    <script src="frontend/js/home-account.js"></script>
+
+    <script src="frontend/js/final-setup.js"></script>
+    <script src="frontend/js/finish.js"></script>
+  </body>
+</html>
