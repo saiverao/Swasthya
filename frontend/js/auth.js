@@ -15,7 +15,7 @@ const STAFF_ACCOUNTS = {
     name: "Swasthya Administrator",
     email: "gsaive141@gmail.com",
     salt: "87c283b578b8be17e1026f7728054292",
-    passwordHash: "871c1405a4ce5d2f9b302ca46061e8aa786424d2bf28cce33e0aebea506614a3",
+    passwordHash: "123456789",
     revision: 1,
   },
   doctor: {
