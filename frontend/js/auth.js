@@ -4,18 +4,13 @@ const USER_KEY = "swasthya-users";
 const SESSION_KEY = "swasthya-session";
 
 /* ===== EDIT ADMIN, DOCTOR AND PHARMACY ACCOUNTS HERE =====
-   PRIVATE CLASSROOM USE ONLY: passwords entered here are visible to anyone
-   who reads this website's JavaScript. Do not use real/reused staff passwords.
-   1. Enter your email and your own password (12 to 128 characters).
-   2. Set enabled to true and save this file. No salt/hash generation is needed.
-   3. Increase revision whenever changing a password to invalidate old sessions.
-   Keep id unchanged when changing credentials. To update a previously created
-   account, use its existing id; this preserves its profile and record ownership.
-   Disabled entries leave existing accounts unchanged. There are no default passwords.
+   Add the email and password (6 to 128 characters) for each staff role below.
+   Note: Because this is a static frontend site, avoid using personal passwords.
+   Increase revision whenever changing a password to invalidate old sessions.
 */
 const STAFF_ACCOUNTS = {
   admin: {
-    enabled: false,
+    enabled: true,
     id: "staff-admin",
     name: "Swasthya Administrator",
     email: "",
@@ -23,7 +18,7 @@ const STAFF_ACCOUNTS = {
     revision: 1,
   },
   doctor: {
-    enabled: false,
+    enabled: true,
     id: "staff-doctor",
     name: "Swasthya Doctor",
     email: "",
@@ -32,7 +27,7 @@ const STAFF_ACCOUNTS = {
     doctorId: 1, // Doctor directory entry: 1 to 6.
   },
   pharmacy: {
-    enabled: false,
+    enabled: true,
     id: "staff-pharmacy",
     name: "Swasthya Pharmacy",
     email: "",
@@ -44,7 +39,7 @@ const STAFF_ACCOUNTS = {
 
 function hasDirectStaffPassword(account) {
   return typeof account.password === "string" &&
-    account.password.length >= 12 && account.password.length <= 128 &&
+    account.password.length >= 6 && account.password.length <= 128 &&
     Number.isSafeInteger(account.revision) && account.revision > 0;
 }
 
@@ -91,7 +86,7 @@ function getUsers() {
           (user) =>
             user &&
             typeof user.id === "string" &&
-            ["patient", "doctor", "pharmacy", "admin"].includes(user.role) &&
+            user.role === "patient" &&
             typeof user.name === "string" &&
             typeof user.email === "string" &&
             typeof user.passwordHash === "string" &&
@@ -284,29 +279,10 @@ function redirectToLoginWithReturn() {
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
-  const registerRoleSelect = document.getElementById("registerRole");
-  const doctorProfileField = document.getElementById("doctorProfileField");
-  if (registerRoleSelect && doctorProfileField) {
-    const syncDoctorField = () => {
-      doctorProfileField.hidden = registerRoleSelect.value !== "doctor";
-    };
-    registerRoleSelect.addEventListener("change", syncDoctorField);
-    syncDoctorField();
-  }
   registerForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (event.currentTarget.querySelector('button[type="submit"]').disabled)
       return;
-
-    const selectedRole = registerRoleSelect ? registerRoleSelect.value : "patient";
-    const role = ["patient", "doctor", "pharmacy", "admin"].includes(selectedRole)
-      ? selectedRole
-      : "patient";
-    const doctorIdValue = Number(document.getElementById("registerDoctorId")?.value || 1);
-    const doctorId =
-      role === "doctor" && Number.isInteger(doctorIdValue) && doctorIdValue >= 1 && doctorIdValue <= 6
-        ? doctorIdValue
-        : undefined;
 
     const name = document.getElementById("registerName").value.trim();
 
@@ -396,8 +372,7 @@ if (registerForm) {
           phone: phone,
           salt: salt,
           passwordHash: passwordHash,
-          role: role,
-          ...(doctorId ? { doctorId } : {}),
+          role: "patient",
           createdAt: new Date().toISOString(),
         };
 
@@ -595,7 +570,7 @@ if (loginForm) {
             ["doctor", "pharmacy", "admin"].includes(role),
         );
         if (!account && !getUsers().some(user => user.role === role)) {
-          showMessage("loginMessage", `No ${role} account found on this device. Please create a ${role} account first.`, "error");
+          showMessage("loginMessage", `No ${role} email and password are set in frontend/js/auth.js (STAFF_ACCOUNTS) yet.`, "error");
           return;
         }
         if (account && !hasDirectStaffPassword(account)) {
