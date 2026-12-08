@@ -40,10 +40,30 @@
 
           <span class="auth-eyebrow">A SIMPLE START TO BETTER CARE</span>
           <h2>Create your account.</h2>
-          <p class="subtitle">Your appointments and essentials, in one place.</p><p class="auth-notice">Create an account on each device you use. Accounts and records do not sync between devices.</p>
+          <p class="subtitle">Your appointments and essentials, in one place.</p>
 
           <p id="accountAvailability" class="account-availability" role="status" hidden></p>
           <form id="registerForm">
+            <label for="registerRole">Register As</label>
+            <select id="registerRole">
+              <option value="patient">Patient</option>
+              <option value="doctor">Doctor</option>
+              <option value="pharmacy">Pharmacy</option>
+              <option value="admin">Admin</option>
+            </select>
+
+            <div id="doctorProfileField" hidden>
+              <label for="registerDoctorId">Doctor Profile</label>
+              <select id="registerDoctorId">
+                <option value="1">Dr. Amit Das (Cardiologist)</option>
+                <option value="2">Dr. Priya Verma (Dermatologist)</option>
+                <option value="3">Dr. Gude Sneha (General Physician)</option>
+                <option value="4">Dr. Sneha Singh (Dentist)</option>
+                <option value="5">Dr. Arjun Mehta (Pediatrician)</option>
+                <option value="6">Dr. Neha Gupta (General Physician)</option>
+              </select>
+            </div>
+
             <label>Full Name</label>
             <input
               type="text"

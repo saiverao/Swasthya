@@ -91,7 +91,7 @@ function getUsers() {
           (user) =>
             user &&
             typeof user.id === "string" &&
-            user.role === "patient" &&
+            ["patient", "doctor", "pharmacy", "admin"].includes(user.role) &&
             typeof user.name === "string" &&
             typeof user.email === "string" &&
             typeof user.passwordHash === "string" &&
@@ -204,13 +204,7 @@ function showAccountAvailability() {
   if (!form) return;
   const notice = document.getElementById("accountAvailability");
   const role = document.getElementById("loginRole")?.value || "patient";
-  let issue = accountEnvironmentIssue(role === "patient");
-  if (!issue && role !== "patient") {
-    const entry = STAFF_ACCOUNTS[role];
-    if (!getUsers().some(user => user.role === role) && entry) {
-      issue = "This staff account needs to be activated by the site owner before you can sign in.";
-    }
-  }
+  const issue = accountEnvironmentIssue(true);
   if (notice) { notice.textContent = issue; notice.hidden = !issue; }
 }
 
@@ -290,10 +284,29 @@ function redirectToLoginWithReturn() {
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
+  const registerRoleSelect = document.getElementById("registerRole");
+  const doctorProfileField = document.getElementById("doctorProfileField");
+  if (registerRoleSelect && doctorProfileField) {
+    const syncDoctorField = () => {
+      doctorProfileField.hidden = registerRoleSelect.value !== "doctor";
+    };
+    registerRoleSelect.addEventListener("change", syncDoctorField);
+    syncDoctorField();
+  }
   registerForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (event.currentTarget.querySelector('button[type="submit"]').disabled)
       return;
+
+    const selectedRole = registerRoleSelect ? registerRoleSelect.value : "patient";
+    const role = ["patient", "doctor", "pharmacy", "admin"].includes(selectedRole)
+      ? selectedRole
+      : "patient";
+    const doctorIdValue = Number(document.getElementById("registerDoctorId")?.value || 1);
+    const doctorId =
+      role === "doctor" && Number.isInteger(doctorIdValue) && doctorIdValue >= 1 && doctorIdValue <= 6
+        ? doctorIdValue
+        : undefined;
 
     const name = document.getElementById("registerName").value.trim();
 
@@ -383,7 +396,8 @@ if (registerForm) {
           phone: phone,
           salt: salt,
           passwordHash: passwordHash,
-          role: "patient",
+          role: role,
+          ...(doctorId ? { doctorId } : {}),
           createdAt: new Date().toISOString(),
         };
 
@@ -581,7 +595,7 @@ if (loginForm) {
             ["doctor", "pharmacy", "admin"].includes(role),
         );
         if (!account && !getUsers().some(user => user.role === role)) {
-          showMessage("loginMessage", "This staff account needs to be activated by the site owner before you can sign in.", "error");
+          showMessage("loginMessage", `No ${role} account found on this device. Please create a ${role} account first.`, "error");
           return;
         }
         if (account && !hasDirectStaffPassword(account)) {

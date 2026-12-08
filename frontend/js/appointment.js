@@ -5,7 +5,7 @@ const doctors = [
     specialization: "Cardiologist",
     fee: null,
     consultation: ["Online", "Offline"],
-    clinic: "No operational clinic linked",
+    clinic: "Swasthya Health Center",
   },
 
   {
@@ -14,7 +14,7 @@ const doctors = [
     specialization: "Dermatologist",
     fee: null,
     consultation: ["Online", "Offline"],
-    clinic: "No operational clinic linked",
+    clinic: "Swasthya Health Center",
   },
 
   {
@@ -23,7 +23,7 @@ const doctors = [
     specialization: "General Physician",
     fee: null,
     consultation: ["Online", "Offline"],
-    clinic: "No operational clinic linked",
+    clinic: "Swasthya Health Center",
   },
 
   {
@@ -32,7 +32,7 @@ const doctors = [
     specialization: "Dentist",
     fee: null,
     consultation: ["Offline"],
-    clinic: "No operational clinic linked",
+    clinic: "Swasthya Health Center",
   },
 
   {
@@ -41,7 +41,7 @@ const doctors = [
     specialization: "Pediatrician",
     fee: null,
     consultation: ["Online", "Offline"],
-    clinic: "No operational clinic linked",
+    clinic: "Swasthya Health Center",
   },
 
   {
@@ -50,7 +50,7 @@ const doctors = [
     specialization: "General Physician",
     fee: null,
     consultation: ["Online"],
-    clinic: "No operational clinic linked",
+    clinic: "Swasthya Health Center",
   },
 ];
 
@@ -243,12 +243,12 @@ function updateConsultationInformation() {
   if (type === "Offline" && doctor) {
     clinic.hidden = false;
 
-    clinic.textContent = "Fictional clinic location: " + doctor.clinic;
+    clinic.textContent = "Clinic location: " + doctor.clinic;
   } else if (type === "Online") {
     clinic.hidden = false;
 
     clinic.textContent =
-      "Online consultations are currently unavailable.";
+      "Online consultation available via video call.";
   } else {
     clinic.hidden = true;
 
@@ -522,12 +522,10 @@ async function submitAppointment(event) {
 
             <p><strong>Time:</strong> ${appointment.time}</p>
 
-            <p><strong>Fee:</strong> Unavailable — no consultation arranged</p>
-
             <p><strong>Status:</strong> ${appointment.status}</p>
 
             <p>
-                Your request has been saved. This fictional profile does not provide clinical consultations.
+                Your appointment has been booked successfully.
             </p>
 
             <a href="doctor.html">Find Another Doctor</a>

@@ -6,7 +6,7 @@ const total = cartTotal(cart);
 const checkoutTotal = document.getElementById("checkoutTotal");
 const orderResult = document.getElementById("orderResult");
 
-checkoutTotal.textContent = `Reference total: ${money(total)}`;
+checkoutTotal.textContent = `Order total: ${money(total)}`;
 if (cart.length === 0) {
   checkoutForm.hidden = true;
   orderResult.innerHTML = `
@@ -21,7 +21,7 @@ paymentBox.className = "payment-options";
 const qrPanel = document.createElement("section");
 qrPanel.className = "qr-panel";
 qrPanel.hidden = true;
-qrPanel.innerHTML = `<h2>UPI payment</h2><p>Amount: ₹${total.toFixed(2)}</p><img src="../../assets/payment-qr.jpeg" alt="UPI payment QR code"><p>Recipient: G Saive Rao</p><p>This QR can transfer real money. Do not pay for orders; medicine delivery is not provided. Confirm any independently agreed transfer with the recipient.</p><label for="paymentReference">Transaction reference (12 digits)</label><input id="paymentReference" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" disabled><small>Payment details are subject to manual verification.</small>`;
+qrPanel.innerHTML = `<h2>UPI payment</h2><p>Amount: ₹${total.toFixed(2)}</p><img src="../../assets/payment-qr.jpeg" alt="UPI payment QR code"><p>Recipient: G Saive Rao</p><label for="paymentReference">Transaction reference (12 digits)</label><input id="paymentReference" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" disabled>`;
 paymentBox.append(qrPanel);
 const reference = qrPanel.querySelector("input");
 paymentBox.addEventListener("change", () => {
@@ -33,7 +33,7 @@ paymentBox.addEventListener("change", () => {
   reference.required = upi;
 });
 const submitButton = checkoutForm.querySelector('button[type="submit"]');
-if (submitButton) submitButton.textContent = "Save order record";
+if (submitButton) submitButton.textContent = "Place Order";
 checkoutForm.insertBefore(
   paymentBox,
   checkoutForm.querySelector('button[type="submit"]')?.parentElement ===
@@ -68,9 +68,22 @@ checkoutForm.addEventListener("submit", async (event) => {
         orderResult.textContent = "Enter your full name and delivery address.";
         return;
       }
+      let approvedPrescription = null;
       if (cart.some(item => item.prescriptionRequired)) {
-        orderResult.innerHTML = '<p>Medicine supply and clinical prescription verification are unavailable. Prescription medicines and products with an unverified prescription status cannot be ordered here.</p><a class="details-btn" href="prescription.html">Manage prescription records</a>';
-        return;
+        const cartSignature = JSON.stringify(
+          cart
+            .filter(item => item.prescriptionRequired)
+            .map(item => [String(item.id), Number(item.quantity)])
+            .sort((a, b) => a[0].localeCompare(b[0])),
+        );
+        const prescriptions = readRecords("swasthya-prescriptions");
+        approvedPrescription = prescriptions.find(
+          rx => rx.owner === user.id && rx.status === "Approved" && rx.signature === cartSignature,
+        );
+        if (!approvedPrescription) {
+          orderResult.innerHTML = '<p>Prescription upload and approval are required for prescription items in your cart.</p><a class="details-btn" href="prescription.html">Upload prescription</a>';
+          return;
+        }
       }
       let orders = [];
       try {
@@ -99,7 +112,7 @@ checkoutForm.addEventListener("submit", async (event) => {
           : "Pending verification",
         paymentReference: reference.disabled ? null : reference.value.trim(),
         createdAt: new Date().toISOString(),
-        prescriptionId: null,
+        prescriptionId: approvedPrescription ? approvedPrescription.id : null,
         date: new Date().toLocaleString(),
       };
 
@@ -125,7 +138,7 @@ checkoutForm.addEventListener("submit", async (event) => {
       const confirmation = document.createElement("section");
       confirmation.className = "confirmation-card";
       const heading = document.createElement("h2");
-      heading.textContent = "Order record saved — no fulfilment arranged";
+      heading.textContent = "Order Placed Successfully!";
       const details = [
         `Order ID: ${order.id}`,
         `Customer: ${order.customer}`,

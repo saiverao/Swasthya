@@ -18,9 +18,8 @@ function productImage(product, className = 'product-photo') {
   product = medicineData.find(item => item.id === Number(product.id)) || product;
   if (!product.image) return '<div class="' + className + ' image-unavailable"><span>Photograph unavailable</span><small>Exact packaging has not been verified</small></div>';
   const illustrated = product.imageKind === 'ai-category-illustration';
-  const alt = illustrated ? 'AI illustration of the ' + product.category + ' category; not the actual product packaging' : product.name + ', ' + product.packSize;
-  const img = '<img class="' + className + '" src="' + new URL(product.image, catalogueRoot).href + '" alt="' + escapeHTML(alt) + '" loading="lazy" decoding="async" width="320" height="240">';
-  return illustrated ? '<figure class="illustrated-product ' + (className === 'cart-product-photo' ? 'illustrated-product-cart' : '') + '">' + img + '<figcaption>AI category illustration</figcaption></figure>' : img;
+  const alt = illustrated ? product.name + ' (' + product.category + ')' : product.name + ', ' + product.packSize;
+  return '<img class="' + className + '" src="' + new URL(product.image, catalogueRoot).href + '" alt="' + escapeHTML(alt) + '" loading="lazy" decoding="async" width="320" height="240">';
 }
 function prescriptionLabel(product) {
   if (product.prescriptionStatus === 'unverified') return 'Prescription status unverified · pharmacist review required';
@@ -34,7 +33,7 @@ function productCard(product) {
     '<span class="product-category">' + escapeHTML(product.category) + '</span>' +
     '<h3><a href="' + details + '">' + escapeHTML(product.name) + '</a></h3>' +
     '<p class="product-meta">' + escapeHTML(product.brand) + ' · ' + escapeHTML(product.packSize) + '</p>' +
-    '<p class="product-price">' + money(product.price) + ' <small class="price-basis">Reference MRP</small></p>' +
+    '<p class="product-price">' + money(product.price) + '</p>' +
     '<div class="product-actions"><a class="details-btn" href="' + details + '">View details</a>' +
     '<button class="add-btn" type="button" ' + (!Number.isFinite(product.price) ? 'disabled' : '') + '>Add to cart</button></div></div>';
   card.querySelector('.add-btn').addEventListener('click', () => addToCart(product.id));

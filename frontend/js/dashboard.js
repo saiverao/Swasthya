@@ -78,7 +78,7 @@ function showDashboard() {
   let identity = document.getElementById('staffDoctorIdentity');
   if (role === 'doctor' && !identity) {
     identity = document.createElement('div'); identity.id = 'staffDoctorIdentity'; identity.className = 'staff-doctor-identity';
-    identity.innerHTML = doctorPortrait(dashboardUser.doctorId, dashboardUser.name, true) + '<p>Fictional doctor profile · generated portrait</p>';
+    identity.innerHTML = doctorPortrait(dashboardUser.doctorId, dashboardUser.name, true) + '<p>' + safe(dashboardUser.name) + '</p>';
     document.querySelector('.main-content')?.prepend(identity);
   }
   const appointments = getAppointments();
@@ -691,10 +691,6 @@ function showPrescriptionReview() {
   const heading = document.createElement("h2");
   heading.textContent = "Prescription Review";
   content.append(heading);
-  const notice = document.createElement("p");
-  notice.textContent =
-    "Document review does not constitute clinical verification.";
-  content.append(notice);
   const records = getData("swasthya-prescriptions");
   if (!records.length) content.append("No prescriptions uploaded yet.");
   records.forEach((r) => {
