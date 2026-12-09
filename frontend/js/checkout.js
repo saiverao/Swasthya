@@ -21,7 +21,7 @@ paymentBox.className = "payment-options";
 const qrPanel = document.createElement("section");
 qrPanel.className = "qr-panel";
 qrPanel.hidden = true;
-qrPanel.innerHTML = `<h2>UPI payment</h2><p>Amount: ₹${total.toFixed(2)}</p><img src="../../assets/payment-qr.jpeg" alt="UPI payment QR code"><p>Recipient: G Saive Rao</p><label for="paymentReference">Transaction reference (12 digits)</label><input id="paymentReference" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" disabled>`;
+qrPanel.innerHTML = `<h2>UPI payment (demo simulation)</h2><p>Amount: ₹${total.toFixed(2)}</p><p>Educational demo only — do not transfer real money.</p><label for="paymentReference">Demo transaction reference (any 12 digits)</label><input id="paymentReference" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" placeholder="e.g. 123456789012" disabled>`;
 paymentBox.append(qrPanel);
 const reference = qrPanel.querySelector("input");
 paymentBox.addEventListener("change", () => {

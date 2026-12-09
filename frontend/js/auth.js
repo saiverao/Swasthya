@@ -13,29 +13,29 @@ const STAFF_ACCOUNTS = {
     enabled: true,
     id: "staff-admin",
     name: "Swasthya Administrator",
-    email: "gsaive141@gmail.com",
-    salt: "87c283b578b8be17e1026f7728054292",
-    passwordHash: "123456789",
-    revision: 1,
+    email: "admin@swasthya.demo",
+    salt: "8914aba240938e99d1b62607279e7afe",
+    passwordHash: "ac218d15dc6bda3195a1dda899471b7770854f74a7aa608c6a2891b57075918b",
+    revision: 2,
   },
   doctor: {
     enabled: true,
     id: "staff-doctor",
     name: "Swasthya Doctor",
-    email: "doctor@gmail.com",
-    salt: "3ed7e400a4389f91c55c83e831d12839",
-    passwordHash: "404a200d43ef64732db0c9a683b45afb019f4a4e6ffbe12ea1ebbfff65ec029a",
-    revision: 1,
+    email: "doctor@swasthya.demo",
+    salt: "6b82d5ed8d19804606bebfa8e3bcd531",
+    passwordHash: "95fe4b1d977546d149dfe7c8ea308bd1bb59366c0d0e00c519d9112d1a1300f4",
+    revision: 2,
     doctorId: 1, // Doctor directory entry: 1 to 6.
   },
   pharmacy: {
     enabled: true,
     id: "staff-pharmacy",
     name: "Swasthya Pharmacy",
-    email: "pharmacy@gmail.com",
-    salt: "11558d8af0a916a727e8bbb0a0a923a3",
-    passwordHash: "67add40bf8429e4c4e511936d659d3826ac36f604a8264cc66c5504d68747f62",
-    revision: 1,
+    email: "pharmacy@swasthya.demo",
+    salt: "ceefa4b212e46bef85a77a21769587d2",
+    passwordHash: "465d4e6f2756824d6ea1aeab9786a906b186e1fe6ed110a93c1521cde43296b9",
+    revision: 2,
   },
 };
 /* ===== END OF EDITABLE STAFF ACCOUNTS ===== */
@@ -89,7 +89,7 @@ function getUsers() {
           (user) =>
             user &&
             typeof user.id === "string" &&
-            user.role === "patient" &&
+            ["patient", "doctor", "pharmacy", "admin"].includes(user.role) &&
             typeof user.name === "string" &&
             typeof user.email === "string" &&
             typeof user.passwordHash === "string" &&
@@ -282,10 +282,36 @@ function redirectToLoginWithReturn() {
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
+  const registerRoleSelect = document.getElementById("registerRole");
+  const doctorProfileField = document.getElementById("doctorProfileField");
+  const requestedRole = new URLSearchParams(window.location.search).get("role");
+  if (
+    registerRoleSelect &&
+    ["patient", "doctor", "pharmacy", "admin"].includes(requestedRole)
+  ) {
+    registerRoleSelect.value = requestedRole;
+  }
+  if (registerRoleSelect && doctorProfileField) {
+    const syncDoctorField = () => {
+      doctorProfileField.hidden = registerRoleSelect.value !== "doctor";
+    };
+    registerRoleSelect.addEventListener("change", syncDoctorField);
+    syncDoctorField();
+  }
   registerForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (event.currentTarget.querySelector('button[type="submit"]').disabled)
       return;
+
+    const selectedRole = registerRoleSelect ? registerRoleSelect.value : "patient";
+    const role = ["patient", "doctor", "pharmacy", "admin"].includes(selectedRole)
+      ? selectedRole
+      : "patient";
+    const doctorIdValue = Number(document.getElementById("registerDoctorId")?.value || 1);
+    const doctorId =
+      role === "doctor" && Number.isInteger(doctorIdValue) && doctorIdValue >= 1 && doctorIdValue <= 6
+        ? doctorIdValue
+        : undefined;
 
     const name = document.getElementById("registerName").value.trim();
 
@@ -375,7 +401,8 @@ if (registerForm) {
           phone: phone,
           salt: salt,
           passwordHash: passwordHash,
-          role: "patient",
+          role: role,
+          ...(doctorId ? { doctorId } : {}),
           createdAt: new Date().toISOString(),
         };
 
@@ -384,7 +411,7 @@ if (registerForm) {
         localStorage.setItem(USER_KEY, JSON.stringify(users));
       });
       const returnURL = getSafeReturnURL();
-      if (returnURL) {
+      if (returnURL && role === "patient") {
         createSession(newUser, false);
       }
 
@@ -395,12 +422,17 @@ if (registerForm) {
       );
 
       setTimeout(function () {
-        if (returnURL) {
+        if (returnURL && role === "patient") {
           window.location.href = returnURL;
           return;
         }
 
-        window.location.href = getPageURL("login.html");
+        const loginURL = new URL(
+          getPageURL("login.html"),
+          window.location.href,
+        );
+        loginURL.searchParams.set("role", role);
+        window.location.href = loginURL.href;
       }, 1000);
     } catch (error) {
       showMessage(
@@ -511,17 +543,31 @@ function redirectToDashboard(role) {
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
-  document.getElementById("loginRole").addEventListener("change", showAccountAvailability);
+  const loginRoleSelect = document.getElementById("loginRole");
+  const requestedRole = new URLSearchParams(window.location.search).get("role");
+  if (
+    loginRoleSelect &&
+    ["patient", "doctor", "pharmacy", "admin"].includes(requestedRole)
+  ) {
+    loginRoleSelect.value = requestedRole;
+  }
   const registerLink = document.querySelector(".switch-page a");
   const returnURL = getSafeReturnURL();
-  if (registerLink && returnURL) {
+  const syncRegisterLink = () => {
+    if (!registerLink) return;
     const registerURL = new URL(
       getPageURL("register.html"),
       window.location.href,
     );
-    registerURL.searchParams.set("next", returnURL);
+    if (returnURL) registerURL.searchParams.set("next", returnURL);
+    if (loginRoleSelect) registerURL.searchParams.set("role", loginRoleSelect.value);
     registerLink.href = registerURL.href;
-  }
+  };
+  loginRoleSelect?.addEventListener("change", () => {
+    showAccountAvailability();
+    syncRegisterLink();
+  });
+  syncRegisterLink();
 
   loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -573,7 +619,7 @@ if (loginForm) {
             ["doctor", "pharmacy", "admin"].includes(role),
         );
         if (!account && !getUsers().some(user => user.role === role)) {
-          showMessage("loginMessage", `No ${role} email and password are set in frontend/js/auth.js (STAFF_ACCOUNTS) yet.`, "error");
+          showMessage("loginMessage", `No ${role} account found on this device. Click Create Account below to register a ${role} account.`, "error");
           return;
         }
         if (account && !hasDirectStaffPassword(account)) {
@@ -592,7 +638,7 @@ if (loginForm) {
       if (!loggedInUser) {
         showMessage("loginMessage", role === "patient"
           ? "Incorrect email or password. If you registered on another device or web address, create an account here first."
-          : "Incorrect email or password.", "error");
+          : `Incorrect email or password for ${role}. Use Create Account below to register a ${role} account on this device.`, "error");
 
         return;
       }
