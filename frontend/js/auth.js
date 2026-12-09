@@ -13,8 +13,8 @@ const STAFF_ACCOUNTS = {
     enabled: true,
     id: "staff-admin",
     name: "Swasthya Administrator",
-    email: "admin@swasthya.app",
-    password: "Swasthya@2026",
+    email: "gsaive141@gmail.com",
+    password: "Saive@221552",
     revision: 3,
   },
   doctor: {
