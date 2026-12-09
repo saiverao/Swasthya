@@ -395,10 +395,7 @@ function showOrders() {
         Shipped: "Delivered",
       }[status];
 
-      if (
-        nextStatus &&
-        !(order.paymentMethod === "UPI" && order.paymentStatus !== "Verified")
-      ) {
+      if (nextStatus) {
         actions = `
 
                     <button class="action"
@@ -412,13 +409,6 @@ function showOrders() {
       }
     }
 
-    if (
-      ["pharmacy", "admin"].includes(role) &&
-      order.paymentMethod === "UPI" &&
-      order.paymentStatus === "Pending verification"
-    ) {
-      actions = `<button class="action" data-action="reviewPayment" data-arg0="${index}" data-arg1="Verified">Verify payment</button> <button class="action cancel" data-action="reviewPayment" data-arg0="${index}" data-arg1="Rejected">Reject payment</button>`;
-    }
     rows += `
 
             <tr>
@@ -429,7 +419,7 @@ function showOrders() {
 
                 <td>${safe(order.phone || "—")}</td>
 
-                <td>₹${safe(order.total || 0)}<br>${safe(order.paymentMethod || "—")}<br>${safe(displayPaymentStatus(order.paymentStatus))}<br>${safe(order.paymentReference || "")}</td>
+                <td>₹${safe(order.total || 0)}<br>${safe(order.paymentMethod || "Cash on delivery")}<br>${safe(displayPaymentStatus(order.paymentStatus))}</td>
 
                 <td>${safe(order.date || "—")}</td>
 
@@ -525,10 +515,6 @@ function updateOrder(index, newStatus) {
     return;
   }
 
-  if (order.paymentMethod === "UPI" && order.paymentStatus !== "Verified") {
-    alert("Payment verification required.");
-    return;
-  }
   order.status = newStatus;
 
   saveOrders(orders);
@@ -752,36 +738,8 @@ if (["pharmacy", "admin"].includes(role)) {
   document.getElementById("content").before(button);
 }
 
-function reviewPayment(index, status) {
-  if (
-    !["admin", "pharmacy"].includes(getCurrentUser()?.role) ||
-    !["Verified", "Rejected"].includes(status)
-  )
-    return;
-  const orders = getOrders(),
-    order = orders[index];
-  if (
-    !order ||
-    order.paymentMethod !== "UPI" ||
-    order.paymentStatus !== "Pending verification"
-  )
-    return;
-  if (
-    !confirm(
-      status === "Verified"
-        ? "Confirm only after independently checking the recipient bank or UPI statement for the exact amount and reference."
-        : "Reject this payment reference?",
-    )
-  )
-    return;
-  order.paymentStatus = status;
-  order.paymentReviewedAt = new Date().toISOString();
-  saveOrders(orders);
-  showOrders();
-}
-
 // Serialize mutations with checkout/booking/uploads across all same-origin tabs.
-for (const name of ["updateAppointment", "updateOrder", "reviewPayment"]) {
+for (const name of ["updateAppointment", "updateOrder"]) {
   const action = window[name];
   window[name] = async (...args) => {
     try {

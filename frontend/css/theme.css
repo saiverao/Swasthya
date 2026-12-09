@@ -196,22 +196,6 @@
   display: block;
   margin: 8px 0;
 }
-.qr-panel {
-  padding: 16px;
-  text-align: center;
-}
-.qr-panel img {
-  display: block;
-  width: min(100%, 260px);
-  height: auto;
-  margin: 12px auto;
-  border-radius: 12px;
-}
-.qr-panel input {
-  max-width: 300px;
-  display: block;
-  margin: 12px auto;
-}
 .project-notice {
   font-size: 0.85rem;
   opacity: 0.85;
@@ -333,10 +317,6 @@ button:disabled {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-}
-
-.qr-panel small {
-  display: block;
 }
 
 /* Shared visual polish and comfortable touch targets. */

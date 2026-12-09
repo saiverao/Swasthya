@@ -84,8 +84,6 @@ theme.js - Applies light/dark mode and saves the chosen appearance.
 tracking.js - Looks up saved orders and renders their progress/status.
 
 ASSETS AND ICONS
-assets/payment-qr.jpeg - Existing payment QR image displayed by checkout.js.
-                         It is an image asset, not an order/payment database.
 icons/icon-192.png - Browser-tab icon referenced by the HTML pages.
 
 WHERE USER DATA IS STORED
@@ -219,7 +217,6 @@ this continuation generated no additional portraits. Six optimized 600x600 JPEG
 copies are integrated. Original generated PNG files are preserved outside this
 folder at the paths recorded in image-sources.txt. Fictional status is visible.
 All displayed product and doctor image URLs resolve to local project files.
-The existing assets/payment-qr.jpeg has been preserved.
 
 IMPLEMENTATION CHANGES
 The single catalogue now drives home cards, the full catalogue, details, search,

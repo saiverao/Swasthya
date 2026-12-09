@@ -15,7 +15,7 @@ Swasthya is a static healthcare website built with plain HTML, CSS, and JavaScri
 - `frontend/pages/` — Application screens (`about.html`, `appointment.html`, `cart.html`, `checkout.html`, `contact.html`, `dashboard.html`, `doctor.html`, `faq.html`, `login.html`, `medicine_detail.html`, `medicines.html`, `patient-dashboard.html`, `prescription.html`, `privacy.html`, `register.html`, `terms.html`, `tracking.html`)
 - `frontend/css/` — Shared theme (`theme.css`) and page-specific stylesheets
 - `frontend/js/` — Client-side logic, product catalogue (`catalogue.js`), and safety utilities (`safety.js`)
-- `assets/` — Medicine category illustrations, real packaging photograph (`neorelax-mr-4-100-325mg-10-tablets.jpg`), fictional doctor portraits (`assets/images/doctors/`), and `payment-qr.jpeg`
+- `assets/` — Medicine category illustrations, real packaging photograph (`neorelax-mr-4-100-325mg-10-tablets.jpg`), and fictional doctor portraits (`assets/images/doctors/`)
 - `icons/icon-192.png` — Site icon
 - `image-sources.txt` & `image-generation-prompts.txt` — Image attribution, verification, and generation documentation
 - `detail.txt` & `security-and-mobile.txt` — Architecture, storage, and security/deployment notes

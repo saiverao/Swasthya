@@ -16,22 +16,8 @@ if (cart.length === 0) {
 }
 
 const paymentBox = document.createElement("fieldset");
-paymentBox.innerHTML = `<legend>Payment method</legend><label><input type="radio" name="paymentMethod" value="Cash on delivery" checked> Cash on delivery</label><label><input type="radio" name="paymentMethod" value="UPI"> UPI</label>`;
+paymentBox.innerHTML = `<legend>Payment method</legend><label><input type="radio" name="paymentMethod" value="Cash on delivery" checked> Cash on delivery</label>`;
 paymentBox.className = "payment-options";
-const qrPanel = document.createElement("section");
-qrPanel.className = "qr-panel";
-qrPanel.hidden = true;
-qrPanel.innerHTML = `<h2>UPI payment (demo simulation)</h2><p>Amount: ₹${total.toFixed(2)}</p><p>Educational demo only — do not transfer real money.</p><label for="paymentReference">Demo transaction reference (any 12 digits)</label><input id="paymentReference" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" placeholder="e.g. 123456789012" disabled>`;
-paymentBox.append(qrPanel);
-const reference = qrPanel.querySelector("input");
-paymentBox.addEventListener("change", () => {
-  const upi =
-    paymentBox.querySelector('input[name="paymentMethod"]:checked').value ===
-    "UPI";
-  qrPanel.hidden = !upi;
-  reference.disabled = !upi;
-  reference.required = upi;
-});
 const submitButton = checkoutForm.querySelector('button[type="submit"]');
 if (submitButton) submitButton.textContent = "Place Order";
 checkoutForm.insertBefore(
@@ -104,26 +90,13 @@ checkoutForm.addEventListener("submit", async (event) => {
         items: cart,
         total,
         status: "Pending",
-        paymentMethod: paymentBox.querySelector(
-          'input[name="paymentMethod"]:checked',
-        ).value,
-        paymentStatus: reference.disabled
-          ? "Not collected"
-          : "Pending verification",
-        paymentReference: reference.disabled ? null : reference.value.trim(),
+        paymentMethod: "Cash on delivery",
+        paymentStatus: "Not collected",
         createdAt: new Date().toISOString(),
         prescriptionId: approvedPrescription ? approvedPrescription.id : null,
         date: new Date().toLocaleString(),
       };
 
-      if (
-        order.paymentReference &&
-        orders.some((o) => o.paymentReference === order.paymentReference)
-      ) {
-        orderResult.textContent =
-          "This transaction reference has already been recorded.";
-        return;
-      }
       orders.push(order);
       try {
         localStorage.setItem("swasthya-orders", JSON.stringify(orders));

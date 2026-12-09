@@ -25,7 +25,6 @@ document.addEventListener('click', event => {
     openCancelModal: () => validIndex && openCancelModal(index),
     updateAppointment: () => validIndex && ['Confirmed', 'Completed'].includes(second) && updateAppointment(index, second),
     updateOrder: () => validIndex && ['Confirmed', 'Packed', 'Shipped', 'Delivered'].includes(second) && updateOrder(index, second),
-    reviewPayment: () => validIndex && ['Verified', 'Rejected'].includes(second) && reviewPayment(index, second),
     togglePassword: () => ['loginPassword', 'registerPassword', 'confirmPassword'].includes(first) && togglePassword(first, button),
     continueAsGuest: () => continueAsGuest()
   };
