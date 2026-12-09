@@ -54,23 +54,6 @@ checkoutForm.addEventListener("submit", async (event) => {
         orderResult.textContent = "Enter your full name and delivery address.";
         return;
       }
-      let approvedPrescription = null;
-      if (cart.some(item => item.prescriptionRequired)) {
-        const cartSignature = JSON.stringify(
-          cart
-            .filter(item => item.prescriptionRequired)
-            .map(item => [String(item.id), Number(item.quantity)])
-            .sort((a, b) => a[0].localeCompare(b[0])),
-        );
-        const prescriptions = readRecords("swasthya-prescriptions");
-        approvedPrescription = prescriptions.find(
-          rx => rx.owner === user.id && rx.status === "Approved" && rx.signature === cartSignature,
-        );
-        if (!approvedPrescription) {
-          orderResult.innerHTML = '<p>Prescription upload and approval are required for prescription items in your cart.</p><a class="details-btn" href="prescription.html">Upload prescription</a>';
-          return;
-        }
-      }
       let orders = [];
       try {
         orders = readRecords("swasthya-orders");
@@ -93,7 +76,6 @@ checkoutForm.addEventListener("submit", async (event) => {
         paymentMethod: "Cash on delivery",
         paymentStatus: "Not collected",
         createdAt: new Date().toISOString(),
-        prescriptionId: approvedPrescription ? approvedPrescription.id : null,
         date: new Date().toLocaleString(),
       };
 
