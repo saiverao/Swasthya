@@ -14,8 +14,7 @@ const STAFF_ACCOUNTS = {
     id: "staff-admin",
     name: "Swasthya Administrator",
     email: "admin@swasthya.app",
-    salt: "59db1d7ca7c6f38eecc145d5ddc21326",
-    passwordHash: "238dca4355e8e8e0bfbf22d7adb32dbcf665191207a87a6ecd5aba88ee847ec4",
+    password: "Swasthya@2026",
     revision: 3,
   },
   doctor: {
@@ -23,8 +22,7 @@ const STAFF_ACCOUNTS = {
     id: "staff-doctor",
     name: "Swasthya Doctor",
     email: "doctor@swasthya.app",
-    salt: "e0bb7f1d49fc871cd7d210e0ce70961c",
-    passwordHash: "7f5cadec232e62a3effc96528d73d7be1bda1d1ff1f0a1ad63354c4df639d903",
+    password: "Swasthya@2026",
     revision: 3,
     doctorId: 1, // Doctor directory entry: 1 to 6.
   },
@@ -33,8 +31,7 @@ const STAFF_ACCOUNTS = {
     id: "staff-pharmacy",
     name: "Swasthya Pharmacy",
     email: "pharmacy@swasthya.app",
-    salt: "d988563d6b3dbf5771f6274fa4f884ad",
-    passwordHash: "c30b665af363ab474d6d1d959415f2d465aa5491082d2ef0ec9b59ea0fcd23b1",
+    password: "Swasthya@2026",
     revision: 3,
   },
 };
@@ -56,9 +53,7 @@ function getConfiguredStaff() {
         typeof account.name === "string" &&
         account.name.trim().length > 1 &&
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(account.email) &&
-        (hasDirectStaffPassword(account) ||
-          (/^[a-f0-9]{32}$/.test(account.salt) &&
-           /^[a-f0-9]{64}$/.test(account.passwordHash))) &&
+        hasDirectStaffPassword(account) &&
         (role !== "doctor" ||
           (Number.isInteger(account.doctorId) &&
             account.doctorId >= 1 &&
@@ -69,11 +64,7 @@ function getConfiguredStaff() {
       role,
       email: account.email.trim().toLowerCase(),
       credentialVersion:
-        account.email.trim().toLowerCase() +
-        ":" +
-        (hasDirectStaffPassword(account)
-          ? "revision-" + account.revision
-          : account.salt + ":" + account.passwordHash),
+        account.email.trim().toLowerCase() + ":revision-" + account.revision,
     }));
 }
 
@@ -154,18 +145,6 @@ async function hashPassword(password, salt) {
   return Array.from(new Uint8Array(bits))
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
-}
-
-async function makeStaffPassword(password) {
-  if (
-    typeof password !== "string" ||
-    password.length < 12 ||
-    password.length > 128
-  ) {
-    throw new Error("Choose a password of 12 to 128 characters.");
-  }
-  const salt = createSalt();
-  return { salt, passwordHash: await hashPassword(password, salt) };
 }
 
 /* CUSTOM MESSAGE */

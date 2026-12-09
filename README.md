@@ -17,11 +17,9 @@ Swasthya is a static healthcare website built with plain HTML, CSS, and JavaScri
 - `frontend/js/` — Client-side logic, product catalogue (`catalogue.js`), and safety utilities (`safety.js`)
 - `assets/` — Medicine category illustrations, real packaging photograph (`neorelax-mr-4-100-325mg-10-tablets.jpg`), and fictional doctor portraits (`assets/images/doctors/`)
 - `icons/icon-192.png` — Site icon
-- `image-sources.txt` & `image-generation-prompts.txt` — Image attribution, verification, and generation documentation
-- `detail.txt` & `security-and-mobile.txt` — Architecture, storage, and security/deployment notes
 
 ## Hosting & GitHub Pages Compatibility
 
 All links and asset paths use relative URLs and case-exact filenames, with `.nojekyll` included for direct static hosting on GitHub Pages (including subpath deployments such as `/Swasthya/`).
 
-> **Note**: Account, appointment, prescription, and order data are stored only in the user's browser (`localStorage` / `sessionStorage`). Do not enter real patient records, real medical prescriptions, or real credentials. See `security-and-mobile.txt` for production security limitations and recommended HTTP response headers.
+> **Note**: Account, appointment, prescription, and order data are stored only in the user's browser (`localStorage` / `sessionStorage`). Do not enter real patient records, real medical prescriptions, or real credentials.
